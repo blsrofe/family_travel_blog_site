@@ -14,10 +14,27 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
   </head>
 
   <body>
-    <%= yield %>
+    <header>
+      <nav>
+        <h1>Family Travel Blog</h1>
+        <ul>
+          <li><%= link_to "Home", root_path %></li>
+          <li><%= link_to "All Posts", blog_posts_path %></li>
+          <li><%= link_to "New Post", new_blog_post_path %></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="vue-root"></section>
+
+      <section>
+        <%= yield %>
+      </section>
+    </main>
   </body>
 </html>
