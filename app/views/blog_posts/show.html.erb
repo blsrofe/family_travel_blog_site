@@ -1,0 +1,16 @@
+<h1><%= @blog_post.title %></h1>
+
+<p><%= @blog_post.content %><p>
+
+<% if@blog_post.published_at.present? %>
+    <p>Published: <%= @blog_post.published_at.strftime("%B %e, %Y") %></p>
+<% end %>
+
+<p>
+  <%= link_to "Edit", edit_blog_post_path(@blog_post) %>
+  |
+  <a href="<%= blog_posts_path %>">Back to all posts</a>
+</p>
+<p>
+  <%= button_to "Delete", blog_post_path(@blog_post), method: :delete, data: { turbo_confirm: "Are you sure you want to delete this post?" } %>
+</p>

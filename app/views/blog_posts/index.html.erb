@@ -1,0 +1,24 @@
+<h1>Travel Blog Posts</h1>
+
+<p><%= link_to "New post", new_blog_post_path %></p>
+
+<% if @blog_posts.any? %>
+  <% @blog_posts.each do |post| %>
+    <article>
+      <h2>
+        <a href="<%= blog_post_path(post) %>">
+          <%= post.title %>
+          <%= link_to "Edit", edit_blog_post_path(post) %>
+        </a>
+      </h2>
+      <p><%= post.content %></p>
+      <% if post.published_at.present? %>
+        <p>Published: <%= post.published_at.strftime("%B %e, %Y") %></p>
+      <% end %>
+    </article>
+    <hr>
+  <% end %>
+<% else %>
+  <p>No blog posts yet. Stay tuned!</p>
+<% end %>
+        
