@@ -1,24 +1,48 @@
-<h1>Travel Blog Posts</h1>
+<section class="hero">
+  <div id="vue-root"></div>
+</section>
 
-<p><%= link_to "New post", new_blog_post_path %></p>
+<section class="about">
+  <h2>About our family</h2>
+  <p>
+    <!-- Write a short paragraph about who you are. -->
+  </p>
+  <p>
+    <!-- Explain briefly why the site is private / invite family & friends. -->
+  </p>
+</section>
 
-<% if @blog_posts.any? %>
-  <% @blog_posts.each do |post| %>
-    <article>
-      <h2>
-        <a href="<%= blog_post_path(post) %>">
-          <%= post.title %>
-          <%= link_to "Edit", edit_blog_post_path(post) %>
-        </a>
-      </h2>
-      <p><%= post.content %></p>
-      <% if post.published_at.present? %>
-        <p>Published: <%= post.published_at.strftime("%B %e, %Y") %></p>
+<section class="recent-posts">
+  <h2>Recent trips</h2>
+
+  <% if @blog_posts.any? %>
+    <div class="posts-grid">
+      <% @blog_posts.each do |post| %>
+        <article class="post-card">
+          <!-- Placeholder image for now -->
+          <a href="<%= blog_post_path(post) %>">
+            <img src="/assets/placeholder-trip.jpg" alt="<%= post.title %>" />
+          </a>
+
+          <h3>
+            <a href="<%= blog_post_path(post) %>">
+              <%= post.title %>
+            </a>
+          </h3>
+
+          <% if post.published_at.present? %>
+            <p class="post-meta">
+              <%= post.published_at.strftime("%B %e, %Y") %>
+            </p>
+          <% end %>
+
+          <p class="post-excerpt">
+            <%= truncate(post.content, length: 150) %>
+          </p>
+        </article>
       <% end %>
-    </article>
-    <hr>
+    </div>
+  <% else %>
+    <p>No trips yet. Create your first post!</p>
   <% end %>
-<% else %>
-  <p>No blog posts yet. Stay tuned!</p>
-<% end %>
-        
+</section>

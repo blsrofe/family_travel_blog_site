@@ -3,16 +3,16 @@ import { createApp } from "vue"
 const App = {
   data() {
     return {
-      message: "Welcome to our family travels!",
-      subtitle: "Stories, photos, and memories."
+      title: "Welcome to our family travels!",
+      tagline: "Stories, photos, and memories."
     }
   },
   template: `
-    <section>
-      <h2>{{ message }}</h2>
-      <p>{{ subtitle }}</p>
-    </section>
-  `
+  <div class="hero-content">
+    <h1>{{ title }}</h1>
+    <p>{{ tagline }}</p>
+  </div>
+`
 }
 
 document.addEventListener("DOMContentLoaded", () => {

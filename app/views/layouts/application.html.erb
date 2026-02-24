@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Family Travel Blog Site" %></title>
+    <title><%= content_for(:title) || "Srofe Family Adventure" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
@@ -18,23 +18,42 @@
   </head>
 
   <body>
-    <header>
-      <nav>
-        <h1>Family Travel Blog</h1>
-        <ul>
-          <li><%= link_to "Home", root_path %></li>
-          <li><%= link_to "All Posts", blog_posts_path %></li>
-          <li><%= link_to "New Post", new_blog_post_path %></li>
-        </ul>
+    <header class="site-header">
+      <nav class="navbar">
+        <div class="navbar-left">
+          <a href="<%= root_path %>" class="navbar-brand">
+            Srofe Family Adventure
+          </a>
+
+          <ul class="navbar-links">
+            <li><%= link_to "Home", root_path %></li>
+            <li><%= link_to "Trips", blog_posts_path %></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="navbar-right">
+          <form class="navbar-search">
+            <input type="search" placeholder="Search trips..." />
+          </form>
+
+          <button type="button">Log in</button>
+          <button type="button">Create account</button>
+        </div>
       </nav>
     </header>
 
     <main>
-      <section id="vue-root"></section>
-
-      <section>
-        <%= yield %>
-      </section>
+      <%= yield %>
     </main>
+
+    <footer class="site-footer">
+      <p>&copy; <%= Time.current.year %> Srofe Family Adventure. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </footer>
   </body>
 </html>

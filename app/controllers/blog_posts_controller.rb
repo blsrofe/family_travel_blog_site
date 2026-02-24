@@ -1,6 +1,6 @@
 class BlogPostsController < ApplicationController
     def index
-        @blog_posts = BlogPost.all
+        @blog_posts = BlogPost.order(published_at: :desc).limit(6)
     end
 
     def show
